@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://lowdy.net/help.html">
+<title>Help - Lowdy Launcher</title>
+<meta name="description" content="How to start a game, sign in, add mods and fix problems in Lowdy Launcher.">
+<meta name="theme-color" content="#2c3c46">
+<meta property="og:title" content="Help - Lowdy Launcher">
+<meta property="og:description" content="How to start a game, sign in, add mods and fix problems in Lowdy Launcher.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lowdy.net/help.html">
+<meta property="og:image" content="https://lowdy.net/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/InterDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="page-head">
+<header class="top wrap">
+  <a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="30" height="30">Lowdy</a>
+  <nav aria-label="Main">
+    <a class="wide" href="index.html#features">Features</a>
+    <a href="help.html" aria-current="page">Help</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="index.html#download">Download</a>
+  </nav>
+</header>
+<div class="title wrap"><h1>Help</h1><p>How to get playing, and what to do when something goes wrong.</p></div>
+</div>
+<div class="doc wrap">
+<nav class="toc" aria-label="On this page"><a href="#start">Start your first game</a><a href="#sign-in">Sign in</a><a href="#mods">Add Fabric mods</a><a href="#problems">Fix a problem</a><a href="#files">Find your files</a><a href="#remove">Remove Lowdy</a></nav>
+<main id="main">
+<section id="start">
+<h2>Start your first game</h2>
+<ol>
+<li>Open Lowdy and choose <b>New instance</b>.</li>
+<li>Give it a name and pick a version. The newest release is already selected.</li>
+<li>Choose <b>Create</b>, then <b>Play</b>. Without an account the button says <b>Play demo</b>.</li>
+</ol>
+<p>The first start downloads the game and Java, which can take several minutes. After that it only downloads what is missing.</p>
+</section>
+<section id="sign-in">
+<h2>Sign in</h2>
+<ol>
+<li>Choose <b>Sign in</b> at the bottom left.</li>
+<li>Choose <b>Copy code and open page</b>. Your browser opens a Microsoft page.</li>
+<li>Paste the code there and sign in with the account that owns Minecraft: Java Edition.</li>
+<li>Go back to Lowdy. Your player name appears when it’s done.</li>
+</ol>
+<p>Only enter a code that your own copy of Lowdy is showing you. If someone sends you a code to enter, don’t: it would sign them in to your account.</p>
+</section>
+<section id="mods">
+<h2>Add Fabric mods</h2>
+<ol>
+<li>Tick <b>Use the Fabric mod loader</b> when you create an instance, or turn it on later with <b>Edit</b>.</li>
+<li>Choose <b>Mods</b> to open the instance’s mods folder.</li>
+<li>Put your mod files in it, then choose <b>Play</b>.</li>
+</ol>
+<p>A mod must match both your Minecraft version and Fabric. Many mods also need a separate mod called Fabric API. Mods can run any code on your computer, so only use ones from sources you trust.</p>
+</section>
+<section id="problems">
+<h2>Fix a problem</h2>
+<h3>The game crashes or won’t start</h3>
+<p>Read the last lines of the log in Lowdy. If you use mods, take out the newest one and try again. If you don’t, choose <b>Repair</b>.</p>
+<h3>The game is slow or runs out of memory</h3>
+<p>Change <b>Memory for the game</b> in Settings. Leave at least 2 to 4 GB for Windows itself.</p>
+<h3>Windows warns about the program</h3>
+<p>Windows shows “Windows protected your PC” for programs it doesn’t know. Check that you downloaded Lowdy from lowdy.net and that the SHA-256 matches the one on the download section before you continue.</p>
+<h3>Sign-in says the account doesn’t own the game</h3>
+<p>Make sure you used the Microsoft account you bought Minecraft: Java Edition with.</p>
+</section>
+<section id="files">
+<h2>Find your files</h2>
+<p>Choose <b>Folder</b> in Lowdy to open an instance. Worlds are in <code>saves</code>, mods in <code>mods</code> and screenshots in <code>screenshots</code>.</p>
+<p>Everything Lowdy stores is in <code>%LOCALAPPDATA%\LowdyLauncher\data</code>. To back up an instance, copy its folder while the game is closed.</p>
+<p>Back up your worlds before you change an instance’s version. Minecraft converts worlds to the new version, and they may not open in the old one again.</p>
+</section>
+<section id="remove">
+<h2>Remove Lowdy</h2>
+<p>Copy any worlds you want to keep. Then delete <code>lowdy-launcher.exe</code> and the <code>LowdyLauncher</code> folder in <code>%LOCALAPPDATA%</code>.</p>
+</section>
+</main>
+</div>
+<footer>
+  <div class="wrap">
+    <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Minecraft is a trademark of Mojang Synergies AB.</p>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="help.html">Help</a><a href="privacy.html">Privacy</a><a href="index.html#download">Download</a></nav>
+  </div>
+</footer>
+</body>
+</html>
