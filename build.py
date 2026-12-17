@@ -42,7 +42,10 @@ def page(name, title, description, body, head="", scripts=""):
 {body.replace("{{top}}", top).strip()}
 <footer>
   <div class="wrap">
-    <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Minecraft is a trademark of Mojang Synergies AB.</p>
+    <div>
+    <p class="credit">Lowdy was coded by Claude, Anthropic’s AI. I take no credit for it.</p>
+    <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Minecraft is a trademark of Mojang Synergies AB. Not an Anthropic product either.</p>
+    </div>
     <nav aria-label="Footer"><a href="index.html">Home</a><a href="help.html">Help</a><a href="privacy.html">Privacy</a><a href="index.html#download">Download</a><a href="{REPO}/blob/main/CHANGELOG.md">What’s new</a><a href="{REPO}/issues">Report a problem</a></nav>
   </div>
 </footer>

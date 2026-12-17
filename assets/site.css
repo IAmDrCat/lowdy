@@ -43,6 +43,7 @@ code{font:500 .9em/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 footer{border-top:1px solid var(--edge);padding-block:40px 48px;color:var(--soft);font-size:15px}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 64px}
 footer p{max-width:66ch}
+footer .credit{margin-bottom:12px;color:var(--ink);font-size:18px;font-weight:700}
 footer nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-content:start}
 footer nav a{display:inline-flex;align-items:center;min-height:32px}
 
