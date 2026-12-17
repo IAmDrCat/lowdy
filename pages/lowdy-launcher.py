@@ -175,6 +175,17 @@ page("index", "Lowdy Launcher for Minecraft: Java Edition",
     </ol>
   </div>
 </section>
+<section class="band more">
+  <div class="wrap split">
+    <div>
+      <p class="kicker">Also from Lowdy</p>
+      <h2>Play Roblox on all your accounts at once</h2>
+      <p class="say">Lowdy for Roblox keeps your accounts in one encrypted place and starts as many as you like, in the same game or spread across servers.</p>
+      <a class="button" href="https://lowdy-roblox.lowdy.app/">See Lowdy for Roblox</a>
+    </div>
+    <a class="shot" href="https://lowdy-roblox.lowdy.app/"><img loading="lazy" src="assets/rb-accounts.webp" width="1960" height="1218" alt="Lowdy for Roblox, showing nine accounts as cards, two of them selected and ready to launch."></a>
+  </div>
+</section>
 ''', '<link rel="stylesheet" href="assets/home.css">\n', '<script src="assets/home.js"></script>\n')
 
 def doc(name, title, description, heading, intro, sections):
