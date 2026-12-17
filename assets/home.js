@@ -1,31 +1,22 @@
 {
-  // Release state: one switch in release.js drives every label on the page.
-  const release = window.LOWDY_RELEASE;
-  if (release) {
-    for (const el of document.querySelectorAll('[data-when="soon"]')) el.hidden = true;
-    for (const el of document.querySelectorAll('[data-when="out"]')) el.hidden = false;
-    for (const el of document.querySelectorAll('[data-release]')) el.textContent = release[el.dataset.release] ?? '';
-    document.querySelector('#download-link').href = release.file;
-  }
-
-  // The cliff from the launcher. Lichen spreads once when the page opens, and grows where you point.
+  // The cliff from the launcher. Lichen grows where you point, and one patch spreads when the page opens.
   const canvas = document.querySelector('#cliff'), hero = canvas.parentElement, pen = canvas.getContext('2d');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const noise = (x, y, k) => { const v = Math.sin(x * 127.1 + y * 311.7 + k * 74.7) * 43758.5453; return v - Math.floor(v); };
   const mix = (a, b, t) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * Math.min(1, Math.max(0, t)))).join()})`;
-  const far = [78, 99, 111], near = [30, 38, 44], light = [101, 121, 132], dark = [47, 59, 67], lichen = [198, 212, 85], shade = [132, 145, 52];
-  let columns = [], width = 0, height = 0, radius = 0, spread = still.matches ? .34 : 0, pointer = null, running = false;
+  const far = [78, 99, 111], near = [30, 38, 44], light = [101, 121, 132], dark = [47, 59, 67], lichen = [236, 244, 168], shade = [150, 165, 58];
+  let columns = [], width = 0, height = 0, radius = 0, spread = still.matches ? .3 : 0, pointer = null, running = false;
 
   const build = () => {
     const box = hero.getBoundingClientRect(), ratio = Math.min(devicePixelRatio || 1, 2);
     width = box.width; height = box.height; radius = width < 600 ? 25 : 38;
     canvas.width = width * ratio; canvas.height = height * ratio; pen.setTransform(ratio, 0, 0, ratio, 0, 0);
-    const step = radius * Math.sqrt(3), rows = 8, tall = width < 981 ? 110 : 190, old = columns;
+    const step = radius * Math.sqrt(3), rows = 8, tall = width < 700 ? 90 : width * .2, old = columns;
     columns = [];
     for (let row = 0; row < rows; row++) for (let i = -1; i * step < width + step; i++) {
       const x = i * step + (row % 2 ? step / 2 : 0), across = Math.min(1, Math.max(0, x / width));
-      // Low under the text on the left, rising to the right to hold the launcher window.
-      const rise = tall * (.34 + .85 * across ** 1.6) + noise(i, row, 1) * radius * 1.3;
+      // High at both sides and low in the middle, so the launcher window stands in a gap.
+      const rise = tall * (.3 + .95 * Math.abs(across * 2 - 1) ** 1.5) + noise(i, row, 1) * radius * 1.3;
       const y = height - rise + row * radius * .56;
       columns.push({ x, y, across, depth: row / (rows - 1), tone: noise(i, row, 2), grown: old[columns.length]?.grown ?? 0 });
     }
@@ -51,7 +42,7 @@
 
   const tick = () => {
     let moving = false;
-    if (spread < .34) { spread += .0042; moving = true; }
+    if (spread < .3) { spread += .0042; moving = true; }
     for (const c of columns) {
       const near = pointer ? Math.hypot(c.x - pointer.x, (c.y - pointer.y) * 1.4) < radius * 3.2 : false;
       const goal = near || c.across + c.tone * .1 < spread ? 1 : 0, gap = goal - c.grown;

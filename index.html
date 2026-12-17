@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="canonical" href="https://lowdy.net/">
+<link rel="canonical" href="https://lowdy.app/">
 <title>Lowdy Launcher for Minecraft: Java Edition</title>
-<meta name="description" content="A Windows launcher for Minecraft: Java Edition that keeps every version, its mods and its worlds in separate instances.">
-<meta name="theme-color" content="#2c3c46">
+<meta name="description" content="A free Windows launcher for Minecraft: Java Edition. Keep every version, its mods and its worlds apart, bring your stuff from other launchers, and run a server for your friends.">
+<meta name="theme-color" content="#c6d455">
 <meta property="og:title" content="Lowdy Launcher for Minecraft: Java Edition">
-<meta property="og:description" content="A Windows launcher for Minecraft: Java Edition that keeps every version, its mods and its worlds in separate instances.">
+<meta property="og:description" content="A free Windows launcher for Minecraft: Java Edition. Keep every version, its mods and its worlds apart, bring your stuff from other launchers, and run a server for your friends.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://lowdy.net/">
-<meta property="og:image" content="https://lowdy.net/assets/share.png">
+<meta property="og:url" content="https://lowdy.app/">
+<meta property="og:image" content="https://lowdy.app/assets/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/InterDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
@@ -22,103 +22,135 @@
 <a class="skip" href="#main">Skip to content</a>
 <div class="hero">
 <header class="top wrap">
-  <a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="30" height="30">Lowdy</a>
+  <a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="30" height="30">Lowdy</a>
   <nav aria-label="Main">
     <a class="wide" href="index.html#features">Features</a>
     <a href="help.html">Help</a>
-    <a href="privacy.html">Privacy</a>
-    <a href="index.html#download">Download</a>
+    <a class="wide" href="privacy.html">Privacy</a>
+    <a class="wide" href="https://github.com/IAmDrCat/Lowdy-launcher">GitHub</a>
+    <a class="get-it" href="index.html#download">Download</a>
   </nav>
 </header>
-<main id="main" class="pitch wrap">
-  <div>
-    <h1>Keep every Minecraft world in its own place.</h1>
-    <p class="lead">Lowdy is a Windows launcher for Minecraft: Java Edition. Each version you play gets its own worlds, mods and options, and starts with one click.</p>
-    <div class="actions">
-      <a class="button" href="#download"><span data-when="soon">See download status</span><span data-when="out" hidden>Download for Windows</span></a>
-      <a class="plain" href="help.html">Read the help</a>
+<main id="main" class="wrap">
+  <div class="pitch">
+    <h1>One launcher for every Minecraft you play</h1>
+    <div>
+      <p class="lead">Lowdy keeps each version with its own worlds, mods and settings. It gets the right Java, finds mods that fit, and runs a server for your friends.</p>
+      <a class="button" href="https://github.com/IAmDrCat/Lowdy-launcher/raw/main/lowdy-launcher-windows.zip">Download for Windows</a>
+      <p class="state">Free, for Windows 10 and 11. <a href="#download">How to install it</a></p>
     </div>
-    <p class="state" data-when="soon">Not released yet.</p>
-    <p class="state" data-when="out" hidden>Version <span data-release="version"></span> for Windows 10 and 11.</p>
   </div>
 </main>
-<img class="window" src="assets/launcher-downloading.webp" width="1960" height="1320" alt="The Lowdy window, with three instances listed on the left and Minecraft 26.4 downloading. Green spreads over a row of basalt columns to show progress.">
+<img class="window" src="assets/app-home.webp" width="1960" height="1320" alt="The Lowdy window. An instance called Survival is open, with a Play button and two worlds that can be played or backed up.">
 <canvas id="cliff" aria-hidden="true"></canvas>
 </div>
 
 <section class="band" id="features">
   <div class="wrap split">
     <div>
-      <h2>Separate instances, so nothing gets mixed up</h2>
+      <h2>Nothing gets mixed up</h2>
       <p class="say">Run a modded world on an older version next to a plain one on the newest. A change in one never touches the other.</p>
       <ul class="points">
         <li><b>Pick any version</b><span>Releases, snapshots, betas and alphas, straight from Mojang’s own list.</span></li>
-        <li><b>Add Fabric with one checkbox</b><span>For Minecraft 1.14 and later. Lowdy keeps the same Fabric version until you change it, so mods don’t break on their own.</span></li>
-        <li><b>Delete without panic</b><span>Deleted instances go to the recycle bin, worlds included.</span></li>
+        <li><b>Choose a mod loader</b><span>Fabric, Quilt, NeoForge or Forge. Lowdy keeps the same version until you change it.</span></li>
+        <li><b>Back up a world</b><span>Make a copy before you try something, or start the game straight into a world.</span></li>
+        <li><b>Delete without panic</b><span>Deleted worlds and instances go to the recycle bin.</span></li>
       </ul>
     </div>
-    <div class="shot"><img class="dialog" loading="lazy" src="assets/launcher-new-instance.webp" width="1012" height="992" alt="The New instance dialog, with a name, a searchable list of Minecraft versions and a Fabric checkbox."></div>
+    <img loading="lazy" src="assets/app-new.webp" width="1166" height="1114" alt="The New instance window, with a name, a list of Minecraft versions and a choice of mod loaders.">
   </div>
 </section>
 
-<section class="band raised">
+<section class="band sky" id="mods">
+  <div class="wrap">
+    <h2>Only see mods that fit</h2>
+    <p class="say">Search Modrinth and CurseForge inside Lowdy. It leaves out everything without a file for your version and mod loader.</p>
+    <ul class="points across">
+      <li><b>The mods your mods need</b><span>Lowdy adds them at the same time.</span></li>
+      <li><b>Modpacks in one click</b><span>Pick one and it becomes its own instance, ready to play.</span></li>
+      <li><b>Updates when you want them</b><span>Update mods, or turn one off without deleting it.</span></li>
+      <li><b>Help after a crash</b><span>Lowdy says what probably went wrong, and gives you a link to the log for whoever is helping you.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band day" id="servers">
+  <div class="wrap">
+    <div class="over">
+      <h2>Run a server for your friends</h2>
+      <p class="say">Pick Vanilla, Paper, Fabric, Quilt, NeoForge or Forge and press Start. It runs on your computer while Lowdy is open.</p>
+    </div>
+    <img loading="lazy" src="assets/app-server.webp" width="1960" height="1320" alt="A running server called Friends SMP with two players, its console, and buttons for Stop, Restart and Join.">
+    <ul class="points across">
+      <li><b>You decide who gets in</b><span>New servers only let in players you invited.</span></li>
+      <li><b>Backups while you play</b><span>Lowdy saves the world every few hours without stopping the server.</span></li>
+      <li><b>Plugins, mods and packs</b><span>Add them one by one, or start from a server modpack.</span></li>
+      <li><b>Back online after a crash</b><span>The server starts again on its own.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band">
   <div class="wrap split flip">
-    <div class="shot"><img loading="lazy" src="assets/launcher-instances.webp" width="1496" height="610" alt="An instance called Survival, with a Play button and buttons for Folder, Edit, Repair and Delete."></div>
+    <img loading="lazy" src="assets/app-skin.webp" width="1410" height="1090" alt="The skin window. A figure wears a green shirt and can be turned around, next to choices for skin, arms, cape and name.">
     <div>
-      <h2>Press Play and it sorts out the rest</h2>
+      <h2>Try a skin on first</h2>
+      <p class="say">Turn the figure around, then wear it. Lowdy keeps the skins you used before, so you can switch back.</p>
       <ul class="points">
-        <li><b>The right Java, every time</b><span>Each version needs a certain Java. Lowdy gets it from Mojang, so you don’t install anything yourself.</span></li>
-        <li><b>Damaged files get replaced</b><span>Repair checks the game files against Mojang’s checksums and downloads bad ones again.</span></li>
-        <li><b>Crashes you can read</b><span>The game’s log shows up in the launcher, ready to copy when you ask someone for help.</span></li>
+        <li><b>Capes and names too</b><span>Choose a cape you own, or change your player name.</span></li>
+        <li><b>More than one account</b><span>Add as many as you like, and give an instance its own.</span></li>
+        <li><b>New account, no name yet?</b><span>Pick your player name right in Lowdy.</span></li>
       </ul>
     </div>
+  </div>
+</section>
+
+<section class="band sky" id="move">
+  <div class="wrap split">
+    <div>
+      <h2>Bring your worlds with you</h2>
+      <p class="say">Lowdy finds what you have in Prism Launcher, MultiMC, ATLauncher, CurseForge and the Minecraft Launcher.</p>
+      <p class="say">It makes its own copy, so the other launcher keeps working as before. You can also open a modpack file, or export an instance for a friend.</p>
+    </div>
+    <img loading="lazy" src="assets/app-import.webp" width="1170" height="839" alt="The Import window, listing instances found in ATLauncher, Prism Launcher and the Minecraft Launcher, each with a Copy button.">
   </div>
 </section>
 
 <section class="band">
   <div class="wrap">
-    <h2>The details</h2>
+    <h2>Good to know</h2>
     <dl class="facts">
-      <div><dt>Sign-in</dt><dd>Your Microsoft account, on Microsoft’s own page. Lowdy never sees your password.</dd></div>
-      <div><dt>Full game</dt><dd>Needs an account that owns Minecraft: Java Edition.</dd></div>
-      <div><dt>Demo</dt><dd>Works without signing in, on Minecraft 1.6 and later.</dd></div>
-      <div><dt>Offline</dt><dd>Installed versions still start in single player after you’ve signed in once.</dd></div>
-      <div><dt>Settings</dt><dd>Memory, window size, extra Java arguments, or your own Java.</dd></div>
-      <div><dt>Tracking</dt><dd>None. No ads either. <a href="privacy.html">See what Lowdy connects to</a>.</dd></div>
+      <div><dt>Do I need to own Minecraft?</dt><dd>For the full game, yes: an account with Minecraft: Java Edition. The demo works without signing in, on Minecraft 1.6 and later.</dd></div>
+      <div><dt>Does Lowdy see my password?</dt><dd>No. You sign in on Microsoft’s own page, in your browser.</dd></div>
+      <div><dt>Can I play offline?</dt><dd>Yes. Installed versions start in single player once you’ve signed in.</dd></div>
+      <div><dt>Does it update itself?</dt><dd>Yes. It downloads the new version, and puts it in when you close Lowdy.</dd></div>
+      <div><dt>Are there ads or tracking?</dt><dd>No. <a href="privacy.html">See everything Lowdy connects to</a>.</dd></div>
+      <div><dt>Does it run on Mac or Linux?</dt><dd>There is no download for them, only for 64&#8209;bit Windows 10 and 11.</dd></div>
     </dl>
   </div>
 </section>
 
 <section class="band get" id="download">
-  <div class="wrap">
-    <div data-when="soon">
-      <h2>Not ready to download yet</h2>
-      <p class="say">Mojang has to approve a new launcher before anyone can sign in with it. Once Lowdy is approved, the Windows download will be right here.</p>
-      <p class="say">If you see a Lowdy download anywhere else, it isn’t from us.</p>
+  <div class="wrap split">
+    <div>
+      <h2>Get Lowdy</h2>
+      <a class="button" href="https://github.com/IAmDrCat/Lowdy-launcher/raw/main/lowdy-launcher-windows.zip">Download for Windows</a>
+      <p class="state">A zip of about 7 MB, for 64&#8209;bit Windows 10 and 11.</p>
+      <p class="state"><a href="https://github.com/IAmDrCat/Lowdy-launcher/blob/main/CHANGELOG.md">See what’s new in each version</a></p>
     </div>
-    <div data-when="out" hidden>
-      <h2>Download Lowdy</h2>
-      <p class="say">Extract the zip, then open <b>lowdy-launcher.exe</b>. There is nothing to install.</p>
-      <a class="button" id="download-link" href="#download" download>Download for Windows</a>
-    </div>
-    <dl>
-      <div data-when="soon"><dt>Status</dt><dd>Not released</dd></div>
-      <div data-when="out" hidden><dt>Version</dt><dd data-release="version"></dd></div>
-      <div data-when="out" hidden><dt>Released</dt><dd data-release="date"></dd></div>
-      <div data-when="out" hidden><dt>Size</dt><dd data-release="size"></dd></div>
-      <div><dt>System</dt><dd>Windows 10 or 11, 64-bit</dd></div>
-      <div><dt>Account</dt><dd>Minecraft: Java Edition for the full game, none for the demo</dd></div>
-      <div data-when="out" hidden><dt>SHA-256</dt><dd><code data-release="sha256"></code></dd></div>
-    </dl>
+    <ol class="steps">
+      <li><b>Open the zip</b><span>Drag <b>lowdy-launcher.exe</b> out of it, then open it.</span></li>
+      <li><b>Let Windows know it’s fine</b><span>Windows warns about programs it hasn’t seen much. Choose <b>More info</b>, then <b>Run anyway</b>. Only do this if you downloaded Lowdy here or from its GitHub page.</span></li>
+      <li><b>Choose Install</b><span>Lowdy adds a shortcut to the Start menu. After that you can delete the download.</span></li>
+    </ol>
   </div>
 </section>
 <footer>
   <div class="wrap">
     <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Minecraft is a trademark of Mojang Synergies AB.</p>
-    <nav aria-label="Footer"><a href="index.html">Home</a><a href="help.html">Help</a><a href="privacy.html">Privacy</a><a href="index.html#download">Download</a></nav>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="help.html">Help</a><a href="privacy.html">Privacy</a><a href="index.html#download">Download</a><a href="https://github.com/IAmDrCat/Lowdy-launcher/blob/main/CHANGELOG.md">What’s new</a><a href="https://github.com/IAmDrCat/Lowdy-launcher/issues">Report a problem</a></nav>
   </div>
 </footer>
-<script src="assets/release.js"></script>
 <script src="assets/home.js"></script>
 </body>
 </html>
