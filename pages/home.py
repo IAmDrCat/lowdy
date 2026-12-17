@@ -1,0 +1,73 @@
+"""Writes lowdy.app, the list of all apps. Add an app to APPS, then run: python3 pages/home.py"""
+from pathlib import Path
+
+SITE = Path(__file__).parent.parent / "sites" / "home"
+APPS = [
+    {
+        "name": "Lowdy Launcher",
+        "text": "A Minecraft: Java Edition launcher for Windows. Every version keeps its own worlds and mods, and it runs servers for your friends.",
+        "url": "https://lowdy-launcher.lowdy.app/",
+        "image": "lowdy-launcher.webp", "width": 1960, "height": 1320,
+        "alt": "The Lowdy Launcher window, with a Play button and two worlds.",
+    },
+]
+
+def app(a):
+    return f'''<li>
+      <img src="assets/{a["image"]}" width="{a["width"]}" height="{a["height"]}" alt="{a["alt"]}">
+      <div>
+        <h2>{a["name"]}</h2>
+        <p>{a["text"]}</p>
+        <a class="button" href="{a["url"]}">See {a["name"]}</a>
+      </div>
+    </li>'''
+
+def page(file, title, description, body, head="", script=""):
+    (SITE / file).write_text(f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{head}<title>{title}</title>
+<meta name="description" content="{description}">
+<meta name="theme-color" content="#c6d455">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/InterDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/home.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="hero">
+<header class="top wrap"><a class="brand" href="/"><img src="assets/mark.svg" alt="" width="30" height="30">Lowdy</a></header>
+<main id="main" class="wrap">
+{body}
+</main>
+<canvas id="cliff" aria-hidden="true"></canvas>
+</div>
+<footer>
+  <div class="wrap">
+    <div>
+    <p class="credit">Lowdy’s apps are coded by Claude, Anthropic’s AI. I take no credit for them.</p>
+    <p>Not an Anthropic product. This site sets no cookies and uses no analytics.</p>
+    </div>
+    <nav aria-label="Footer"><a href="https://github.com/IAmDrCat">GitHub</a></nav>
+  </div>
+</footer>
+<script src="assets/cliff.js"></script>
+</body>
+</html>
+''', encoding="utf-8")
+
+page("index.html", "Lowdy apps", "Handy free apps by Lowdy, starting with Lowdy Launcher for Minecraft: Java Edition.", f'''<h1>Lowdy makes handy apps</h1>
+<p class="lead">Lowdy Launcher is the first one. More are on the way.</p>
+<ul class="apps">
+    {"".join(app(a) for a in APPS)}
+</ul>''', '''<link rel="canonical" href="https://lowdy.app/">
+<meta property="og:title" content="Lowdy apps">
+<meta property="og:description" content="Handy free apps by Lowdy.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lowdy.app/">
+''')
+page("404.html", "Page not found - Lowdy", "This page does not exist.", '''<h1>There’s no page here</h1>
+<p class="lead">The address may be mistyped, or the page has moved. <a href="/">See all Lowdy apps</a>.</p>''', '<meta name="robots" content="noindex">\n<base href="/">\n')

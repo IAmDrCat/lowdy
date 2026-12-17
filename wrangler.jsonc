@@ -1,0 +1,18 @@
+{
+  "name": "lowdy",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "sites",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+  // Cloudflare sets up the DNS for these by itself.
+  "routes": [
+    { "pattern": "lowdy.app", "custom_domain": true },
+    { "pattern": "lowdy-launcher.lowdy.app", "custom_domain": true }
+  ]
+}

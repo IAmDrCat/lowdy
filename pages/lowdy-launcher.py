@@ -1,5 +1,7 @@
-"""Writes the four pages from one shared header and footer. Run: python3 build.py"""
+"""Writes the pages of lowdy-launcher.lowdy.app. Run: python3 pages/lowdy-launcher.py"""
 from pathlib import Path
+
+SITE = Path(__file__).parent.parent / "sites" / "lowdy-launcher"
 
 REPO = "https://github.com/IAmDrCat/Lowdy-launcher"
 # This file is replaced with every version, so the address never has to change.
@@ -8,7 +10,7 @@ ZIP = f"{REPO}/raw/main/lowdy-launcher-windows.zip"
 def page(name, title, description, body, head="", scripts=""):
     here = lambda n: ' aria-current="page"' if n == name else ""
     top = f'''<header class="top wrap">
-  <a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="30" height="30">Lowdy</a>
+  <a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="30" height="30">Lowdy Launcher</a>
   <nav aria-label="Main">
     <a class="wide" href="index.html#features">Features</a>
     <a href="help.html"{here("help")}>Help</a>
@@ -18,7 +20,7 @@ def page(name, title, description, body, head="", scripts=""):
   </nav>
 </header>'''
     path = "" if name == "index" else f"{name}.html"
-    robots = '<meta name="robots" content="noindex">\n<base href="/">\n' if name == "404" else f'<link rel="canonical" href="https://lowdy.app/{path}">\n'
+    robots = '<meta name="robots" content="noindex">\n<base href="/">\n' if name == "404" else f'<link rel="canonical" href="https://lowdy-launcher.lowdy.app/{path}">\n'
     html = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -30,8 +32,8 @@ def page(name, title, description, body, head="", scripts=""):
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://lowdy.app/{path}">
-<meta property="og:image" content="https://lowdy.app/assets/share.png">
+<meta property="og:url" content="https://lowdy-launcher.lowdy.app/{path}">
+<meta property="og:image" content="https://lowdy-launcher.lowdy.app/assets/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/InterDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
@@ -46,13 +48,13 @@ def page(name, title, description, body, head="", scripts=""):
     <p class="credit">Lowdy was coded by Claude, Anthropic’s AI. I take no credit for it.</p>
     <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Minecraft is a trademark of Mojang Synergies AB. Not an Anthropic product either.</p>
     </div>
-    <nav aria-label="Footer"><a href="index.html">Home</a><a href="help.html">Help</a><a href="privacy.html">Privacy</a><a href="index.html#download">Download</a><a href="{REPO}/blob/main/CHANGELOG.md">What’s new</a><a href="{REPO}/issues">Report a problem</a></nav>
+    <nav aria-label="Footer"><a href="https://lowdy.app/">All Lowdy apps</a><a href="index.html">Home</a><a href="help.html">Help</a><a href="privacy.html">Privacy</a><a href="index.html#download">Download</a><a href="{REPO}/blob/main/CHANGELOG.md">What’s new</a><a href="{REPO}/issues">Report a problem</a></nav>
   </div>
 </footer>
 {scripts}</body>
 </html>
 '''
-    Path(f"{name}.html").write_text(html, encoding="utf-8")
+    (SITE / f"{name}.html").write_text(html, encoding="utf-8")
 
 page("index", "Lowdy Launcher for Minecraft: Java Edition",
   "A free Windows launcher for Minecraft: Java Edition. Keep every version, its mods and its worlds apart, bring your stuff from other launchers, and run a server for your friends.",
@@ -197,7 +199,7 @@ doc("help", "Help - Lowdy Launcher", "How to start a game, sign in, add mods and
 <ol>
 <li><a href="{ZIP}">Download the zip</a> and open it.</li>
 <li>Drag <code>lowdy-launcher.exe</code> out of the zip, for example to your desktop, and open it.</li>
-<li>If Windows says it protected your PC, choose <b>More info</b>, then <b>Run anyway</b>. Only do this if the file came from lowdy.app or <a href="{REPO}">Lowdy’s GitHub page</a>.</li>
+<li>If Windows says it protected your PC, choose <b>More info</b>, then <b>Run anyway</b>. Only do this if the file came from lowdy-launcher.lowdy.app or <a href="{REPO}">Lowdy’s GitHub page</a>.</li>
 <li>Choose <b>Install</b>. Lowdy gets a shortcut in the Start menu, and you can delete the download.</li>
 </ol>
 <p>If you chose not to install it, you can still do that later in Settings.</p>
@@ -278,7 +280,7 @@ doc("help", "Help - Lowdy Launcher", "How to start a game, sign in, add mods and
 <h3>The game is slow or runs out of memory</h3>
 <p>Change <b>Memory for the game</b> in Settings. Leave at least 2 to 4 GB for Windows itself.</p>
 <h3>Windows warns about the program</h3>
-<p>Windows shows “Windows protected your PC” for programs it doesn’t know. Check that you downloaded Lowdy from lowdy.app or its GitHub page before you continue. To be sure, compare the file’s SHA-256 with the one in <a href="https://github.com/IAmDrCat/Lowdy-launcher/blob/main/CHANGELOG.md">the list of changes</a>.</p>
+<p>Windows shows “Windows protected your PC” for programs it doesn’t know. Check that you downloaded Lowdy from lowdy-launcher.lowdy.app or its GitHub page before you continue. To be sure, compare the file’s SHA-256 with the one in <a href="https://github.com/IAmDrCat/Lowdy-launcher/blob/main/CHANGELOG.md">the list of changes</a>.</p>
 <h3>Sign-in says the account doesn’t own the game</h3>
 <p>Make sure you used the Microsoft account you bought Minecraft: Java Edition with.</p>
 <h3>Something else</h3>
@@ -323,7 +325,7 @@ doc("privacy", "Privacy - Lowdy Launcher", "What Lowdy Launcher stores on your c
 <p>Choose <b>Sign out</b> in Lowdy to delete the saved sign-in from your computer. You can also remove Lowdy’s access in your Microsoft account, under the apps you’ve given access to.</p>
 <p>To delete everything, follow <a href="help.html#remove">the steps to remove Lowdy</a>.</p>'''),
 ("website", "This website", '''
-<p>lowdy.app sets no cookies and uses no analytics. The company that hosts the site may keep standard logs, which can include your IP address. The download comes from GitHub, which can see your IP address too.</p>'''),
+<p>lowdy.app and lowdy-launcher.lowdy.app set no cookies and use no analytics. The company that hosts them may keep standard logs, which can include your IP address. The download comes from GitHub, which can see your IP address too.</p>'''),
 ("changes", "Changes to this page", '''
 <p>If what Lowdy stores or connects to changes, this page will change with it. Last updated 17 December 2026.</p>'''),
 ])

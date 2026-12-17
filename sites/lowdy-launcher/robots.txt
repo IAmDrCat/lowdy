@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lowdy-launcher.lowdy.app/sitemap.xml
