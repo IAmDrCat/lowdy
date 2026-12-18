@@ -10,9 +10,12 @@
     "html_handling": "none",
     "not_found_handling": "none"
   },
+  // Lets Cloudflare build a preview of each pull request.
+  "previews": {},
   // Cloudflare sets up the DNS for these by itself.
   "routes": [
     { "pattern": "lowdy.app", "custom_domain": true },
-    { "pattern": "lowdy-launcher.lowdy.app", "custom_domain": true }
+    { "pattern": "lowdy-launcher.lowdy.app", "custom_domain": true },
+    { "pattern": "lowdy-roblox.lowdy.app", "custom_domain": true }
   ]
 }

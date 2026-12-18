@@ -10,6 +10,13 @@ APPS = [
         "image": "lowdy-launcher.webp", "width": 1960, "height": 1320,
         "alt": "The Lowdy Launcher window, with a Play button and two worlds.",
     },
+    {
+        "name": "Lowdy for Roblox",
+        "text": "A multi-account manager for Roblox on Windows. Keep every account encrypted in one place, launch them together, pick a server or follow a friend.",
+        "url": "https://lowdy-roblox.lowdy.app/",
+        "image": "lowdy-roblox.webp", "width": 1960, "height": 1192,
+        "alt": "The Lowdy for Roblox window, with nine accounts as cards and one opened on the side.",
+    },
 ]
 
 def app(a):
@@ -59,8 +66,8 @@ def page(file, title, description, body, head="", script=""):
 </html>
 ''', encoding="utf-8")
 
-page("index.html", "Lowdy apps", "Handy free apps by Lowdy, starting with Lowdy Launcher for Minecraft: Java Edition.", f'''<h1>Lowdy makes handy apps</h1>
-<p class="lead">Lowdy Launcher is the first one. More are on the way.</p>
+page("index.html", "Lowdy apps", "Handy free apps by Lowdy: Lowdy Launcher for Minecraft: Java Edition and Lowdy for Roblox.", f'''<h1>Lowdy makes handy apps</h1>
+<p class="lead">Free apps for Windows, coded by Claude. More are on the way.</p>
 <ul class="apps">
     {"".join(app(a) for a in APPS)}
 </ul>''', '''<link rel="canonical" href="https://lowdy.app/">

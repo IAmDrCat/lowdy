@@ -45,3 +45,11 @@
   .flip>img{order:1}
 }
 @media(max-width:560px){.across,.facts{grid-template-columns:minmax(0,1fr)}.window{width:calc(100% - 36px);border-radius:8px}}
+
+/* "Also from Lowdy" on the Minecraft page */
+.more{background:#141014;--say:#d3cbd2}
+.more .kicker{color:#f06b92;font-weight:700;margin-bottom:14px}
+.more .button{margin-top:28px;background:#e5396b;color:#fff}
+.more .button:hover{background:#ec5681}
+.more .shot{display:block;border-radius:12px}
+.more :focus-visible{outline-color:#e5396b}

@@ -8,7 +8,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     const sub = url.hostname.endsWith("." + MAIN) ? url.hostname.slice(0, -MAIN.length - 1) : "";
-    const site = sub && sub !== "www" ? sub : "lowdy-launcher";
+    const site = sub && sub !== "www" ? sub : "home";
     if (site === "home" && MOVED.test(url.pathname)) {
       const path = url.pathname.replace(/^\/lowdy-launcher/, "") || "/";
       return Response.redirect(`https://lowdy-launcher.${MAIN}${path}${url.search}`, 302);
