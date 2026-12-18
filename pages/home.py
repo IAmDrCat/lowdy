@@ -25,7 +25,7 @@ def app(a):
       <div>
         <h2>{a["name"]}</h2>
         <p>{a["text"]}</p>
-        <a class="button" href="{a["url"]}">See {a["name"]}</a>
+        <a class="more" href="{a["url"]}">See {a["name"]}<span aria-hidden="true">→</span></a>
       </div>
     </li>'''
 
@@ -37,20 +37,20 @@ def page(file, title, description, body, head="", script=""):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 {head}<title>{title}</title>
 <meta name="description" content="{description}">
-<meta name="theme-color" content="#c6d455">
+<meta name="theme-color" content="#1c2328">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/InterDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/Inter-Medium.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/home.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="hero">
-<header class="top wrap"><a class="brand" href="/"><img src="assets/mark.svg" alt="" width="30" height="30">Lowdy</a></header>
+<header class="top wrap"><a class="brand" href="/"><img src="assets/mark.svg" alt="" width="28" height="28">Lowdy</a><nav aria-label="Main"><a href="https://github.com/IAmDrCat">GitHub</a></nav></header>
 <main id="main" class="wrap">
 {body}
 </main>
-<canvas id="cliff" aria-hidden="true"></canvas>
 </div>
 <footer>
   <div class="wrap">
@@ -61,18 +61,17 @@ def page(file, title, description, body, head="", script=""):
     <nav aria-label="Footer"><a href="https://github.com/IAmDrCat">GitHub</a></nav>
   </div>
 </footer>
-<script src="assets/cliff.js"></script>
 </body>
 </html>
 ''', encoding="utf-8")
 
-page("index.html", "Lowdy apps", "Handy free apps by Lowdy: Lowdy Launcher for Minecraft: Java Edition and Lowdy for Roblox.", f'''<h1>Lowdy makes handy apps</h1>
-<p class="lead">Free apps for Windows, coded by Claude. More are on the way.</p>
+page("index.html", "Lowdy apps", "Free apps for Windows by Lowdy: Lowdy Launcher for Minecraft: Java Edition and Lowdy for Roblox.", f'''<h1>Free apps for Windows</h1>
+<p class="lead">Simple tools for Minecraft and Roblox, coded by Claude. More are on the way.</p>
 <ul class="apps">
     {"".join(app(a) for a in APPS)}
 </ul>''', '''<link rel="canonical" href="https://lowdy.app/">
 <meta property="og:title" content="Lowdy apps">
-<meta property="og:description" content="Handy free apps by Lowdy.">
+<meta property="og:description" content="Free apps for Windows by Lowdy.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lowdy.app/">
 ''')
