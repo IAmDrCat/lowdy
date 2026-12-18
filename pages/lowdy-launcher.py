@@ -167,6 +167,7 @@ page("index", "Lowdy Launcher for Minecraft: Java Edition",
       <a class="button" href="{ZIP}">Download for Windows</a>
       <p class="state">A zip of about 7 MB, for 64&#8209;bit Windows 10 and 11.</p>
       <p class="state"><a href="{REPO}/blob/main/CHANGELOG.md">See what’s new in each version</a></p>
+      <p class="state"><b>“Smart App Control blocked an app”?</b> <a href="help.html#smart-app-control">Here’s how to get past it</a></p>
     </div>
     <ol class="steps">
       <li><b>Open the zip</b><span>Drag <b>lowdy-launcher.exe</b> out of it, then open it.</span></li>
@@ -202,9 +203,21 @@ doc("help", "Help - Lowdy Launcher", "How to start a game, sign in, add mods and
 <li>If Windows says it protected your PC, choose <b>More info</b>, then <b>Run anyway</b>. Only do this if the file came from lowdy-launcher.lowdy.app or <a href="{REPO}">Lowdy’s GitHub page</a>.</li>
 <li>Choose <b>Install</b>. Lowdy gets a shortcut in the Start menu, and you can delete the download.</li>
 </ol>
+<p>If Windows says “Smart App Control blocked an app”, see <a href="#smart-app-control">the next part</a>.</p>
 <p>If you chose not to install it, you can still do that later in Settings.</p>
 <h3>Updates</h3>
 <p>Lowdy looks for a new version by itself and puts it in when you close it. To get it sooner, choose <b>Check now</b> in Settings, then <b>Restart</b>.</p>'''),
+("smart-app-control", "If Smart App Control blocks it", '''
+<p>Windows 11 can block new programs that aren’t signed yet, even safe ones. Lowdy isn’t signed yet, and this message has no <b>Run anyway</b> button. To run Lowdy, turn Smart App Control off:</p>
+<ol>
+<li>Choose <b>Okay</b> to close the message.</li>
+<li>Open the Start menu, type <b>Smart App Control</b> and open it. It is also in <b>Windows Security</b>, under <b>App &amp; browser control</b>, then <b>Smart App Control settings</b>.</li>
+<li>Choose <b>Off</b>. If Windows asks whether to allow changes, choose <b>Yes</b>.</li>
+<li>Open the zip again and open <code>lowdy-launcher.exe</code>.</li>
+<li>If Windows then says it protected your PC, choose <b>More info</b>, then <b>Run anyway</b>.</li>
+</ol>
+<p>Microsoft Defender keeps protecting you. Only the extra check on new programs stops.</p>
+<p>Newer versions of Windows 11 let you turn Smart App Control on again on the same page. On older ones it stays off until you reset Windows, so only do this if that’s fine with you. <b>Unblock</b> in the file’s properties doesn’t help with this message.</p>'''),
 ("start", "Start your first game", '''
 <ol>
 <li>Open Lowdy and choose <b>New instance</b>.</li>
