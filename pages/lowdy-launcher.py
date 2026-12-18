@@ -6,6 +6,7 @@ SITE = Path(__file__).parent.parent / "sites" / "lowdy-launcher"
 REPO = "https://github.com/IAmDrCat/Lowdy-launcher"
 # This file is replaced with every version, so the address never has to change.
 ZIP = f"{REPO}/raw/main/lowdy-launcher-windows.zip"
+SETUP = f"{REPO}/raw/main/lowdy-launcher-setup.exe"
 
 def page(name, title, description, body, head="", scripts=""):
     here = lambda n: ' aria-current="page"' if n == name else ""
@@ -66,7 +67,7 @@ page("index", "Lowdy Launcher for Minecraft: Java Edition",
     <h1>One launcher for every Minecraft you play</h1>
     <div>
       <p class="lead">Lowdy keeps each version with its own worlds, mods and settings. It gets the right Java, finds mods that fit, and runs a server for your friends.</p>
-      <a class="button" href="{ZIP}">Download for Windows</a>
+      <a class="button" href="{SETUP}">Download for Windows</a>
       <p class="state">Free, for Windows 10 and 11. <a href="#download">How to install it</a></p>
     </div>
   </div>
@@ -164,15 +165,15 @@ page("index", "Lowdy Launcher for Minecraft: Java Edition",
   <div class="wrap split">
     <div>
       <h2>Get Lowdy</h2>
-      <a class="button" href="{ZIP}">Download for Windows</a>
-      <p class="state">A zip of about 7 MB, for 64&#8209;bit Windows 10 and 11.</p>
+      <a class="button" href="{SETUP}">Download for Windows</a>
+      <p class="state">Setup, about 5 MB, for 64&#8209;bit Windows 10 and 11. Prefer no Setup? <a href="{ZIP}">Get the zip</a></p>
       <p class="state"><a href="{REPO}/blob/main/CHANGELOG.md">See what’s new in each version</a></p>
       <p class="state"><b>“Smart App Control blocked an app”?</b> <a href="help.html#smart-app-control">Here’s how to get past it</a></p>
     </div>
     <ol class="steps">
-      <li><b>Open the zip</b><span>Drag <b>lowdy-launcher.exe</b> out of it, then open it.</span></li>
+      <li><b>Open Setup</b><span>Open <b>lowdy-launcher-setup.exe</b> from your downloads.</span></li>
       <li><b>Let Windows know it’s fine</b><span>Windows warns about programs it hasn’t seen much. Choose <b>More info</b>, then <b>Run anyway</b>. Only do this if you downloaded Lowdy here or from its GitHub page.</span></li>
-      <li><b>Choose Install</b><span>Lowdy adds a shortcut to the Start menu. After that you can delete the download.</span></li>
+      <li><b>Choose Install</b><span>Lowdy goes in the Start menu, with a desktop shortcut if you like. It needs no administrator, and you can delete the download after.</span></li>
     </ol>
   </div>
 </section>
@@ -209,11 +210,11 @@ doc("help", "Help - Lowdy Launcher", "How to start a game, sign in, add mods and
   "Help", "How to get playing, and what to do when something goes wrong.", [
 ("install", "Install Lowdy", f'''
 <ol>
-<li><a href="{ZIP}">Download the zip</a> and open it.</li>
-<li>Drag <code>lowdy-launcher.exe</code> out of the zip, for example to your desktop, and open it.</li>
+<li><a href="{SETUP}">Download Setup</a> and open it.</li>
 <li>If Windows says it protected your PC, choose <b>More info</b>, then <b>Run anyway</b>. Only do this if the file came from lowdy-launcher.lowdy.app or <a href="{REPO}">Lowdy’s GitHub page</a>.</li>
-<li>Choose <b>Install</b>. Lowdy gets a shortcut in the Start menu, and you can delete the download.</li>
+<li>Choose <b>Install</b>. Lowdy gets a shortcut in the Start menu, and Setup can add one to the desktop. You can delete the download after.</li>
 </ol>
+<p>Rather not use Setup? <a href="{ZIP}">Download the zip</a>, drag <code>lowdy-launcher.exe</code> out of it and open it. Lowdy then offers to install itself.</p>
 <p>If Windows says “Smart App Control blocked an app”, see <a href="#smart-app-control">the next part</a>.</p>
 <p>If you chose not to install it, you can still do that later in Settings.</p>
 <h3>Updates</h3>
@@ -224,7 +225,7 @@ doc("help", "Help - Lowdy Launcher", "How to start a game, sign in, add mods and
 <li>Choose <b>Okay</b> to close the message.</li>
 <li>Open the Start menu, type <b>Smart App Control</b> and open it. It is also in <b>Windows Security</b>, under <b>App &amp; browser control</b>, then <b>Smart App Control settings</b>.</li>
 <li>Choose <b>Off</b>. If Windows asks whether to allow changes, choose <b>Yes</b>.</li>
-<li>Open the zip again and open <code>lowdy-launcher.exe</code>.</li>
+<li>Open <code>lowdy-launcher-setup.exe</code> again.</li>
 <li>If Windows then says it protected your PC, choose <b>More info</b>, then <b>Run anyway</b>.</li>
 </ol>
 <p>Microsoft Defender keeps protecting you. Only the extra check on new programs stops.</p>
