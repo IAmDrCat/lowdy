@@ -10,7 +10,7 @@ ZIP = f"{REPO}/raw/main/lowdy-launcher-windows.zip"
 def page(name, title, description, body, head="", scripts=""):
     here = lambda n: ' aria-current="page"' if n == name else ""
     top = f'''<header class="top wrap">
-  <a class="brand" href="index.html"><img src="assets/mark.svg" alt="" width="30" height="30">Lowdy Launcher</a>
+  <a class="brand" href="https://lowdy.app/" title="All Lowdy apps"><img src="assets/mark.svg" alt="" width="30" height="30">Lowdy Launcher</a>
   <nav aria-label="Main">
     <a class="wide" href="index.html#features">Features</a>
     <a href="help.html"{here("help")}>Help</a>

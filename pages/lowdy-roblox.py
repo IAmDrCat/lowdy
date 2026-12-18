@@ -10,7 +10,7 @@ RB_DL = f"{RB_REPO}/releases/latest"
 
 def page(name, title, description, body, head="", scripts=""):
     top = f'''<header class="top wrap">
-  <a class="brand" href="index.html"><img src="assets/raspberry.svg" alt="" width="30" height="30">Lowdy for Roblox</a>
+  <a class="brand" href="https://lowdy.app/" title="All Lowdy apps"><img src="assets/raspberry.svg" alt="" width="30" height="30">Lowdy for Roblox</a>
   <nav aria-label="Main">
     <a class="wide" href="index.html#features">Features</a>
     <a class="wide" href="https://lowdy.app/">All apps</a>
