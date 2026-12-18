@@ -310,6 +310,11 @@ doc("help", "Help - Lowdy Launcher", "How to start a game, sign in, add mods and
 <p>Make sure you used the Microsoft account you bought Minecraft: Java Edition with.</p>
 <h3>Something else</h3>
 <p><a href="https://github.com/IAmDrCat/Lowdy-launcher/issues">Report it on GitHub</a>. Say what you did and what happened, and leave out codes, passwords and keys.</p>'''),
+("game-settings", "Change game settings", '''
+<p>Open an instance and choose the <b>Game settings</b> tab. You can change the field of view, render distance, framerate, GUI scale, brightness, mouse sensitivity, volume and more, then choose <b>Save</b>. Close the game first, because it saves its own settings when it closes.</p>
+<h3>Settings for every new instance</h3>
+<p>In Lowdy’s <b>Settings</b>, choose <b>Game settings for new instances</b>. Tick the ones you always want, such as your field of view, and set them. Every new instance and modpack then starts with them. <b>Apply to all my instances</b> puts them into the ones you already have.</p>
+<p>You can also pick resource packs and shaders for every new instance. Open one in <b>Mods and packs</b> and choose <b>Use in new instances</b>.</p>'''),
 ("files", "Find your files", '''
 <p>Choose <b>Folder</b> in Lowdy to open an instance. Worlds are in <code>saves</code>, mods in <code>mods</code> and screenshots in <code>screenshots</code>.</p>
 <p>Everything Lowdy stores is in <code>%LOCALAPPDATA%\\LowdyLauncher\\data</code>. To back up an instance, copy its folder while the game is closed.</p>
