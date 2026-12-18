@@ -4,7 +4,7 @@
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const noise = (x, y, k) => { const v = Math.sin(x * 127.1 + y * 311.7 + k * 74.7) * 43758.5453; return v - Math.floor(v); };
   const mix = (a, b, t) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * Math.min(1, Math.max(0, t)))).join()})`;
-  const far = [78, 99, 111], near = [30, 38, 44], light = [101, 121, 132], dark = [47, 59, 67], lichen = [236, 244, 168], shade = [150, 165, 58];
+  const far = [78, 99, 111], near = [30, 38, 44], light = [101, 121, 132], dark = [47, 59, 67], lichen = [176, 190, 92], shade = [108, 122, 48];
   let columns = [], width = 0, height = 0, radius = 0, spread = still.matches ? .3 : 0, pointer = null, running = false;
 
   const build = () => {

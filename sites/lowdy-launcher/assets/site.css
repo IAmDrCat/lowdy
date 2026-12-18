@@ -35,9 +35,8 @@ code{font:500 .9em/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .top nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
 .top nav a:hover,.top nav [aria-current]{text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:2px;text-underline-offset:.45em}
 
-.top nav .get-it{padding-inline:18px;border-radius:8px;background:var(--on-lichen);color:#f3f6e4;font-weight:700}
-.top nav .get-it:hover{background:#333a1b;text-decoration:none}
-.page-head :focus-visible,.hero :focus-visible,.get :focus-visible{outline-color:var(--on-lichen)}
+.top nav .get-it{padding-inline:18px;border-radius:8px;background:var(--lichen);color:var(--on-lichen);font-weight:700}
+.top nav .get-it:hover{background:#d6e36c;text-decoration:none}
 
 /* Footer */
 footer{border-top:1px solid var(--edge);padding-block:40px 48px;color:var(--soft);font-size:15px}
@@ -48,7 +47,8 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-content:start}
 footer nav a{display:inline-flex;align-items:center;min-height:32px}
 
 /* Text pages */
-.page-head{background:var(--lichen);color:var(--on-lichen)}
+.page-head{background:radial-gradient(1000px 420px at 30% -140px,rgba(198,212,85,.10),transparent 70%),var(--basalt);border-bottom:1px solid rgba(238,241,236,.07)}
+.page-head p{color:var(--soft)}
 .page-head .title{padding-block:56px 64px}
 .page-head h1{font-size:clamp(38px,5.4vw,60px)}
 .page-head p{margin-top:16px;max-width:58ch;font-size:19px}
