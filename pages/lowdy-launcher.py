@@ -245,7 +245,7 @@ doc("help", "Help - Lowdy Launcher", "How to start a game, sign in, add mods and
 <li>Go back to Lowdy. If the account has no player name yet, you can choose one now.</li>
 </ol>
 <p>You can also sign in with a code, for example on your phone: scan the picture, or open the address next to it and enter the code.</p>
-<p>To add another account, select your player name at the bottom left. Each instance can use its own account, which you choose under <b>Edit</b>.</p>
+<p>To add another account, select your player name at the bottom left. Each instance can use its own account, which you choose in its <b>Settings</b>.</p>
 <p>Only enter a code that your own copy of Lowdy is showing you. If someone sends you a code to enter, don’t: it would sign them in to your account.</p>'''),
 ("skin", "Change your skin, cape or name", '''
 <ol>
@@ -263,7 +263,7 @@ doc("help", "Help - Lowdy Launcher", "How to start a game, sign in, add mods and
 <li>Pick mods, resource packs or shaders, then search. Lowdy only lists what fits the instance’s Minecraft version and mod loader.</li>
 <li>Choose <b>Add</b>. Other mods that it needs are added too.</li>
 </ol>
-<p>Mods need a mod loader: Fabric, Quilt, NeoForge or Forge. Choose one under <b>Edit</b>. A mod made for one usually doesn’t run on another, except that Quilt also runs most Fabric mods. Shaders also need a shader mod such as Iris. Turn resource packs and shaders on in the game’s own options.</p>
+<p>Mods need a mod loader: Fabric, Quilt, NeoForge or Forge. Choose one in the instance’s <b>Settings</b>. A mod made for one usually doesn’t run on another, except that Quilt also runs most Fabric mods. Shaders also need a shader mod such as Iris. Turn resource packs and shaders on in the game’s own options.</p>
 <p>Under <b>Installed</b> you can update, turn off or remove what you added. To add a file you already have, choose <b>Open folder</b> and put it there.</p>
 <p>Modrinth works right away. CurseForge needs <a href="#curseforge">a key of your own</a>. Some CurseForge authors only allow downloads from its website, so those show <b>Open page</b> instead.</p>
 <p>Mods can run any code on your computer, so only add ones you trust.</p>'''),
