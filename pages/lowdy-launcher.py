@@ -5,8 +5,8 @@ SITE = Path(__file__).parent.parent / "sites" / "lowdy-launcher"
 
 REPO = "https://github.com/IAmDrCat/Lowdy-launcher"
 # This file is replaced with every version, so the address never has to change.
-ZIP = f"{REPO}/raw/main/lowdy-launcher-windows.zip"
-SETUP = f"{REPO}/raw/main/lowdy-launcher-setup.exe"
+ZIP = f"{REPO}/releases/latest/download/lowdy-launcher-windows.zip"
+SETUP = f"{REPO}/releases/latest/download/lowdy-launcher-setup.exe"
 
 def page(name, title, description, body, head="", scripts=""):
     here = lambda n: ' aria-current="page"' if n == name else ""
