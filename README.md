@@ -14,7 +14,7 @@ Cloudflare puts every push to `main` online. After changing a file in `pages`, r
 2. Add `{ "pattern": "my-app.lowdy.app", "custom_domain": true }` to `routes` in `wrangler.jsonc`.
 3. Add it to `APPS` in `pages/home.py`, with a picture in `sites/home/assets`, and run `python3 pages/home.py`.
 
-The launcher's download button gets `lowdy-launcher-windows.zip` from https://github.com/IAmDrCat/Lowdy-launcher.
+The launcher's download button gets `lowdy-launcher-setup.exe` from https://github.com/IAmDrCat/Lowdy-launcher, with a link to `lowdy-launcher-windows.zip` for people who don't want Setup.
 
 Lowdy for Roblox's download button opens the newest release of https://github.com/IAmDrCat/Lowdy-Account-Manager-Roblox-, and `sites/lowdy-roblox/assets/latest.js` points it at the installer itself.
 
